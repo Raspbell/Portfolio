@@ -1,0 +1,58 @@
+/* The row fills in as a record of discoveries. */
+#selector .stamp{position:relative;display:grid;place-items:center}
+#selector .stamp:not([data-current=true]):not([data-done=true]) img{visibility:hidden}
+#selector .stamp:not([data-current=true]):not([data-done=true]):before{content:'';position:absolute;width:6px;height:6px;background:#696999;transform:rotate(45deg)}
+#selector .stamp[data-current=true]{clip-path:var(--cut)}
+#selector .stamp[data-done=true]:after{bottom:4px;right:4px}
+#stage[data-id=morning] #sky{touch-action:auto;cursor:default}
+#universe:not(.revealed){overflow:clip}
+.fox-route{position:absolute;inset:0;pointer-events:none;image-rendering:pixelated}
+.runaway{position:absolute;top:0;left:0;width:clamp(52px,6vw,80px);aspect-ratio:40/36;transform-origin:center bottom;
+  background:url(assets/pixel/malen.png) center/contain no-repeat;animation:look-back 3.4s steps(1) both}
+@keyframes look-back{
+  0%,21%,74%,84%{background-image:url(assets/pixel/malen.png)}
+  18%,81%{background-image:url(assets/pixel/malen-4.png)}
+  25%,90%{background-image:var(--look)}
+}
+.paw-step{position:absolute;width:clamp(12px,1.25vw,18px);aspect-ratio:13/12;
+  translate:-50% -50%;background:url(assets/pixel/track.png) center/contain no-repeat}
+body:has(.runaway) .trailhead:after{visibility:hidden}
+.clip-frame,.calling-card,.hiding-picture,footer{position:relative}
+.calling-card{width:fit-content;flex:none}
+.paper .hiding-picture img{width:100%;min-width:0;margin:0}
+#peek:not([data-stop="0"]){--size:clamp(48px,4.4vw,64px);width:calc(var(--size)*1.22);height:calc(var(--size)*1.12);bottom:0}
+#peek:not([data-stop="0"]) .peek-clip{bottom:0}
+#peek[data-stop="1"]{left:82%}
+#peek[data-stop="2"]{left:30%}
+#peek[data-stop="3"]{--size:48px;left:100%;top:50%;transform:translate(-4%,-50%) rotate(90deg)}
+#peek[data-stop="3"]:is(:hover,:focus-visible):before{top:10%;right:-3%}
+body:has(.runaway) #peek{visibility:hidden}
+#peek[data-stop="4"]{left:18%;top:0;transform:translateX(-50%) rotate(180deg)}
+#peek[data-stop="5"]{left:63%;bottom:auto;top:-2px;transform:translate(-50%,-100%)}
+#peek:not([data-stop="0"]):is(:hover,:focus-visible):before{right:-10%}
+#groups,#atmos summary{position:relative}
+.trailhead:after,#atmos.tracks:not([open]) summary:before,#groups.tracks:after{
+  content:'';width:14px;height:13px;position:absolute;pointer-events:none;
+  background:url(assets/pixel/track.png) center/contain no-repeat;image-rendering:pixelated;
+  transform:rotate(23deg);animation:trail 2.8s steps(4) infinite;
+}
+.trailhead:after{left:calc(50% - 7px);bottom:-7px;animation:arrive .58s steps(8),trail 2.8s .58s steps(4) infinite}
+body:has(.runaway) .trailhead:after{animation:none}
+@keyframes arrive{0%{scale:.65}42%{scale:1.55}100%{scale:1}}
+#atmos.tracks:not([open]) summary:before{right:66px;top:calc(50% - 9px);width:20px;height:19px;transform:rotate(-30deg)}
+#atmos.tracks:not([open]) summary span{padding-right:30px}
+#groups.tracks:after{right:12%;top:-16px}
+@keyframes trail{0%,100%{opacity:.48}30%,68%{opacity:1}}
+@media(max-width:680px){
+  .trailhead:after{bottom:-5px;width:12px;height:11px}
+  #atmos.tracks:not([open]) summary:before{right:41px;width:16px;height:15px}
+  #peek[data-stop="3"]{top:42%}
+  #peek[data-stop="5"]{left:70%}
+}
+/* Sunset sweeps down the page. The sleeping fox rides the moon into the night. */
+#dusk{position:fixed;inset:0;z-index:60;overflow:hidden;touch-action:none;image-rendering:pixelated}
+.night-sky{position:absolute;inset:0;background:#0b0b21 url(assets/pixel/dusk.png) center bottom/auto 100% repeat-x}
+.moonride{width:clamp(100px,22vmin,218px);aspect-ratio:68/65;position:absolute;left:50%;top:40%;translate:-50% -50%}
+.moonride img{position:absolute}
+.moonride .nap{width:57%;left:29%;top:20%}
+.moonride .moon{width:100%;inset:0}

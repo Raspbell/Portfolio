@@ -1,48 +1,156 @@
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>私のポートフォリオサイト</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0b21">
+  <title>まーれん / malen — Games &amp; Research</title>
+  <meta name="description" content="まーれん（鈴木周平）のポートフォリオ。個人・チームで制作したゲームと、北海道大学で取り組むコンピュータグラフィックスの研究を紹介します。">
+  <link rel="icon" href="assets/pixel/malen.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="scenes/typing.css">
+  <link rel="stylesheet" href="frame.css">
+  <link rel="stylesheet" href="hunt.css">
+  <script defer src="works.js"></script>
+  <script defer src="published.js"></script>
+  <script defer src="copy.js"></script>
+  <script defer src="exhibit.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="scenes/swing.js"></script>
+  <script defer src="scenes/beastack.js"></script>
+  <script defer src="scenes/classroom.js"></script>
+  <script defer src="scenes/typing.js"></script>
+  <script defer src="scenes/one.js"></script>
+  <script defer src="scenes/core.js"></script>
+  <script defer src="hunt.js"></script>
+  <script defer src="game.js"></script>
+  <script>
+    if (window !== parent && new URLSearchParams(location.search).has('edit-preview')) {
+      document.addEventListener('DOMContentLoaded', () => {
+        const bridge = document.createElement('script');
+        bridge.src = 'preview.js';
+        document.head.append(bridge);
+      });
+    }
+  </script>
 </head>
-
-<body>
-    <header>
-        <h1>私のポートフォリオ</h1>
-        <nav>
-            <ul>
-                <li><a href="#about">自己紹介</a></li>
-                <li><a href="#works">作品一覧</a></li>
-                <li><a href="#contact">連絡先</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main>
-        <section id="about">
-            <h2>自己紹介</h2>
-            <p>ここに簡単な自己紹介を書きます。</p>
-        </section>
-
-        <section id="works">
-            <h2>作品一覧</h2>
-            <ul>
-                <li>作品1</li>
-                <li>作品2</li>
-            </ul>
-        </section>
-
-        <section id="contact">
-            <h2>連絡先</h2>
-            <p>Email: example@example.com</p>
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; 2025 私の名前</p>
-    </footer>
+<body id="top">
+  <header>
+    <div class="wrap head">
+      <a class="brand" href="#top" aria-label="まーれん トップへ"><img src="assets/pixel/malen.png" width="34" alt=""><span data-text="top.brand">malen</span></a>
+      <nav aria-label="メイン"><a href="#works" data-text="top.nav.works">Works</a><a href="#research" data-text="top.nav.research">Research</a><a href="#about" data-text="top.nav.about">About</a></nav>
+      <div class="tools">
+        <button id="day" hidden aria-label="昼と夜を切り替える"><span aria-hidden="true"></span></button>
+        <button id="game" hidden aria-label="遊びに戻る">
+          <svg viewBox="0 0 22 18" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M4 2h14v2h2v4h2v8h-6v-2H6v2H0V8h2V4h2zM5 4v2H4v4H2v4h2v-2h14v2h2v-4h-2V6h-1V4z"/><path d="M6 6h2v2h2v2H8v2H6v-2H4V8h2zm7 2h2v2h-2zm2-2h2v2h-2z"/></svg>
+        </button>
+        <button id="sound" hidden aria-label="効果音" aria-pressed="false">
+          <svg viewBox="0 0 22 18" fill="currentColor" aria-hidden="true"><path d="M0 6h4V4h2V2h2V0h2v18H8v-2H6v-2H4v-2H0z"/><path class="mute" d="M13 6h2v2h2V6h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2V8h-2z"/><path class="audible" d="M13 5h2v2h2v4h-2v2h-2v-2h2V7h-2zM16 1h2v2h2v2h2v8h-2v2h-2v2h-2v-2h2v-2h2V5h-2V3h-2z"/></svg>
+        </button>
+        <button id="hide-game" hidden aria-label="ミニゲームをしまう"><svg viewBox="0 0 18 18" aria-hidden="true" fill="currentColor"><path d="M2 4h4v3h3v3h3v3h3v3H12v-2H9v-2H6v-2H3V7H2zm11 0h3v3h-3v3h-3v2H8v2H5v2H2v-3h3v-3h3V8h3V6h2z"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="universe" aria-label="まーれんのポートフォリオ">
+      <div class="hero wrap">
+        <div class="identity">
+          <h1><img src="assets/pixel/name.png" alt="まーれん" width="372" height="108"><span data-text="top.logo" hidden>まーれん</span></h1>
+          <p lang="en" data-text="top.subtitle">Game Developer &amp; CG Researcher</p>
+          <div id="selector" hidden role="img" aria-label="進行状況"></div>
+        </div>
+        <div id="stage" hidden>
+          <canvas id="sky" width="240" height="144" tabindex="0" aria-label="SWING!"></canvas>
+          <div id="layer"></div>
+        </div>
+      </div>
+      <button id="peek" hidden aria-label="顔をのぞかせるまーれん" aria-controls="stage" aria-expanded="false">
+        <span class="peek-clip"><span class="mascot"></span></span>
+      </button>
+    </section>
+    <section class="wrap block" id="works">
+      <div class="section-head">
+        <h2><img src="assets/pixel/pad.png" alt=""><span data-text="works.title">Selected Works</span></h2>
+        <div id="groups" role="group" aria-label="制作形態">
+          <button aria-pressed="true" data-group="solo" data-text="works.solo">個人制作</button>
+          <button aria-pressed="false" data-group="team" data-text="works.team">チーム制作</button>
+        </div>
+      </div>
+      <div class="works-grid" id="games"></div>
+      <div id="more"><a class="text-link" target="_blank" rel="noopener" href="https://unityroom.com/users/malen_caf2"><span data-text="works.more">unityroom でほかの作品を見る</span> <span class="ext" aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="wrap block" id="research">
+      <div class="section-head"><h2><img src="assets/pixel/lab.png" alt=""><span data-text="research.title">Research</span></h2></div>
+      <p class="affiliation"><span data-text="research.grad">北海道大学大学院　情報科学院</span><span data-text="research.gradLab">情報メディア環境学研究室</span></p>
+      <div id="graduate">
+        <details id="atmos">
+          <summary><img src="assets/research/sky.png" alt="" loading="lazy"><span data-text="atmos.short">空の分光レンダリング</span></summary>
+          <div class="paper">
+            <div class="hiding-picture"><img src="assets/research/sky.png" alt="太陽仰角10度で描画した全天の空" width="960" height="960" loading="lazy"></div>
+            <div><h3 data-text="atmos.title">波長微分を用いた空の効率的な分光レンダリング</h3>
+            <p data-text="atmos.p1">昼の青から夕焼けの赤まで、空の色は大気中で光がどう散乱するかによって変わります。光の波長ごとに散乱を計算すると、より細かく色を表現できますが、描画に時間がかかります。</p><p data-text="atmos.p2">そこで、少数の波長で光の強さと波長に対する変化率を一緒に計算し、その間を補間する手法を研究しています。</p>
+            <a data-text="atmos.link" href="#publications">関連する発表 ↓</a></div>
+          </div>
+        </details>
+        <details id="film">
+          <summary><img src="assets/research/film.png" alt="" loading="lazy"><span data-text="film.short">薄膜の構造色レンダリング</span></summary>
+          <div class="paper">
+            <img src="assets/research/film.png" alt="周囲の色温度分布を反映した薄膜球" width="502" height="502" loading="lazy">
+            <div><h3 data-text="film.title">薄膜における色温度分布を用いた実時間構造色レンダリング</h3>
+            <p data-text="film.p1">シャボン玉のような薄い膜では、光の干渉によって虹色が現れます。光が入る方向によって照明の色が異なるとき、この虹色をどう描けばよいでしょうか。</p><p data-text="film.p2">昼光を表す3つの基底に対応したテクスチャを事前に計算し、光の色温度に応じて組み合わせる方法を提案しました。</p>
+            <small data-text="film.source" data-optional>環境マップ　Paul Debevec, “Campus at Sunset”, 1999</small>
+            <a data-text="film.link" href="#pub-film">関連する発表 ↓</a></div>
+          </div>
+        </details>
+      </div>
+      <p class="affiliation"><span data-text="research.undergrad">北海道大学　工学部</span><span data-text="research.lab">先端ネットワーク研究室</span></p>
+      <details id="ar">
+        <summary><img src="assets/research/ar.png" alt="" loading="lazy"><span data-text="ar.short">実光源に追従するARライティング</span></summary>
+        <div class="paper">
+          <img src="assets/research/ar.png" alt="同じ照明環境での実物体（左）とAR仮想物体（右）" width="1280" height="720" loading="lazy">
+          <div><h3 data-text="ar.title">実光源の位置変化に追従したレンダリングを実現するARシステムに関する研究</h3>
+          <p data-text="ar.p1">手元の懐中電灯を動かすと、机の上に置いた仮想物体の影も動く。そんなARシステムをUnityとVuforiaで実装しました。</p><p data-text="ar.p2">カメラで撮影した鏡面球の映り込みから光源の方向を推定し、仮想空間のライトにリアルタイムで反映しています。</p></div>
+        </div>
+      </details>
+      <div id="publications">
+        <h3><span data-text="publications.title">研究業績</span> <span data-text="publications.en">Publications</span></h3>
+        <ol>
+          <li><time data-text="pub1.date">2026.09</time><div><a class="text-link" href="https://visualcomputing.jp/vc2026/program/oral/" target="_blank" rel="noopener"><span data-text="pub1.title">波長微分を用いた空の効率的な分光レンダリング</span> <span class="ext">↗</span></a>
+          <p data-text="pub1.credit">鈴木周平・土橋宜典
+Visual Computing 2026　口頭発表（Long）</p></div></li>
+          <li><time data-text="pub2.date">2026.06</time><div><a class="text-link" href="https://www.ite.or.jp/ken/paper/202606237Ap1/" target="_blank" rel="noopener"><span data-text="pub2.title">波長の微分近似を用いた大気散乱の分光レンダリング</span> <span class="ext">↗</span></a>
+          <p data-text="pub2.credit">鈴木周平・土橋宜典
+画像電子学会 第317回研究会</p></div></li>
+          <li id="pub-film"><time data-text="pub3.date">2025.11</time><div><a class="text-link" href="https://www.ist.hokudai.ac.jp/labo/ime/?page_id=1048" target="_blank" rel="noopener"><span data-text="pub3.title">薄膜における色温度分布を用いた実時間構造色レンダリング</span> <span class="ext">↗</span></a>
+          <p data-text="pub3.credit">鈴木周平・澤山正貴・土橋宜典
+令和7年度 電気・情報関係学会北海道支部連合大会</p></div></li>
+        </ol>
+      </div>
+    </section>
+    <section class="wrap block" id="about">
+      <div class="section-head"><h2><img src="assets/pixel/heart.png" alt=""><span data-text="about.title">About</span></h2></div>
+      <div class="about-body">
+        <div class="calling-card"><img class="portrait" src="assets/profile.jpg" alt=""></div>
+        <div><h3><b data-text="about.name">まーれん</b> <span data-text="about.real">鈴木 周平</span></h3>
+          <p data-text="about.bio">ゲームを作ったり、北海道大学でコンピュータグラフィックスを研究したりしています。</p>
+          <p data-text="about.motto">同じ「1」でも書体が違ったら。いつもの街の写真から、何かひとつ消えていたら。
+見慣れたものに少し手を加えて、新しい遊びを見つけるのが好きです。</p>
+          <a class="text-link" href="https://unityroom.com/users/malen_caf2" target="_blank" rel="noopener"><span data-text="about.unity">unityroom</span> <span class="ext">↗</span></a>
+          <a class="text-link social" href="https://twitter.com/Malen_CaF2" target="_blank" rel="noopener"><span data-text="about.x">X</span> <span class="ext">↗</span></a>
+          <a class="text-link social" href="https://github.com/Raspbell" target="_blank" rel="noopener"><span data-text="about.github">GitHub</span> <span class="ext">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span data-text="footer.credits">© malen / Shuhei Suzuki</span><a href="#top" data-text="footer.back">Back to top ↑</a></footer>
+  <dialog id="detail" aria-labelledby="work-title">
+    <button class="close" aria-label="閉じる">×</button>
+    <div id="work-body"></div>
+  </dialog>
+  <div id="flash" aria-hidden="true" hidden></div>
+  <div id="dusk" hidden aria-hidden="true">
+    <div class="night-sky"></div>
+    <div class="moonride"><img alt="" class="nap" src="assets/pixel/malen-4.png"><img alt="" class="moon" src="assets/pixel/crescent.png"></div>
+  </div>
 </body>
-
 </html>
