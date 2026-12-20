@@ -331,3 +331,17 @@ summary span{min-width:0}
 #work-one .cover.loaded:has(video){background:#101024}
 .day #work-one .cover video{background:#e3e7e6}
 .day #work-one .cover:has(video){background:#e3e7e6}
+
+
+.signature{display:flex;align-items:flex-end;gap:clamp(8px,1vw,16px)}
+.signature .alias{margin-bottom:1.4%;font-weight:bold}
+.alias img{width:clamp(72px,8vw,120px);height:auto}
+.revealed .signature h1 img{width:min(21vw,312px)}
+@media(max-width:730px) and (orientation:portrait),(max-width:680px){
+ .revealed .signature{justify-content:center}
+ .revealed .signature h1{margin:0}
+ .revealed .signature h1 img{width:min(44vw,218px)}
+ .alias img{width:min(17vw,82px)}
+ .brand{font-size:clamp(17px,5vw,25px)}
+}
+@media(max-width:490px){.head:has(#day:not([hidden])) .brand span{display:none}}

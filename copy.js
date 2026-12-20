@@ -44,7 +44,10 @@ const copyBank=(()=>{
         else element.textContent=current[key];
       }
       const title=document.querySelector('.identity h1');
-      const normal=current['top.logo']==='まーれん';
+      const normal=current['top.logo']==='鈴木周平';
+      const alias=document.querySelector('.alias');
+      alias.querySelector('img').hidden=current['about.name']!=='まーれん';
+      alias.querySelector('span').hidden=current['about.name']==='まーれん';
       title.querySelector('img').hidden=!normal;
       title.querySelector('span').hidden=normal;
       document.querySelector('.brand').setAttribute('aria-label',current['top.logo']+' トップへ');
